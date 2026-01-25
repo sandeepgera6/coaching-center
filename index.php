@@ -1,10 +1,9 @@
 <?php
-// Initialize the session
-session_start();
+require_once "config.php";
 
-// Check if the user is already logged in, if yes then redirect him to dashboard
-if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
-    header("location: dashboard.php");
+// Check if the user is already logged in, if yes then redirect to dashboard
+if (is_logged_in()) {
+    header("Location: dashboard.php");
     exit;
 }
 ?>
@@ -13,25 +12,59 @@ if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
 
 <head>
     <meta charset="UTF-8">
-    <title>Login - Coaching Center</title>
+    <title>Login - <?php echo APP_NAME; ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
         body {
-            background-color: #e9ecef;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
+            margin: 0;
         }
 
         .login-card {
             width: 100%;
-            max-width: 400px;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             background: white;
+        }
+
+        .login-card .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .login-card .logo i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
         }
     </style>
 </head>
@@ -39,13 +72,16 @@ if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
 <body>
     <div class="login-card">
         <div class="text-center mb-4">
-            <h3 class="text-primary">Coaching Center</h3>
+            <div class="logo">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <h3 class="text-dark fw-bold"><?php echo APP_NAME; ?></h3>
             <p class="text-muted">Please login to continue</p>
         </div>
 
         <?php
         if (isset($_SESSION['login_err'])) {
-            echo '<div class="alert alert-danger">' . $_SESSION['login_err'] . '</div>';
+            echo '<div class="alert alert-danger">' . htmlspecialchars($_SESSION['login_err']) . '</div>';
             unset($_SESSION['login_err']);
         }
         ?>
@@ -53,17 +89,22 @@ if (isset($_SESSION["loggedin"]) && $_SESSION["loggedin"] === true) {
         <form action="login_action.php" method="post">
             <div class="mb-3">
                 <label class="form-label">Username</label>
-                <input type="text" name="username" class="form-control" required>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="Enter username" required autofocus>
+                </div>
             </div>
-            <div class="mb-3">
+            <div class="mb-4">
                 <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" required>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                </div>
             </div>
             <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-primary">Login</button>
-            </div>
-            <div class="mt-3 text-center text-muted small">
-                Default: admin / password
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </button>
             </div>
         </form>
     </div>
